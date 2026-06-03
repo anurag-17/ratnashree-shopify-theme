@@ -1,0 +1,268 @@
+{% schema %}
+{
+  "name": "New Arrivals",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small Heading",
+      "default": "LATEST"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "New Arrivals"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "New Arrivals"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="new-arrivals-section">
+  <div class="page-width">
+
+    <!-- Heading -->
+    <div class="new-arrivals-header">
+
+      <span class="new-arrivals-small-heading">
+        {{ section.settings.small_heading }}
+      </span>
+
+      <h2 class="new-arrivals-heading">
+        {{ section.settings.heading }}
+      </h2>
+
+    </div>
+
+    <!-- Products -->
+    <div class="new-arrivals-grid">
+
+      {% for block in section.blocks %}
+
+        {% assign product = block.settings.product %}
+
+        {% if product != blank %}
+
+        <div class="arrival-card" {{ block.shopify_attributes }}>
+
+          <a href="{{ product.url }}" class="arrival-image-wrap">
+
+            {% if product.featured_image != blank %}
+              <img
+                src="{{ product.featured_image | image_url: width: 800 }}"
+                alt="{{ product.title }}"
+                class="arrival-image"
+                loading="lazy"
+              >
+            {% endif %}
+
+          </a>
+
+          <div class="arrival-content">
+
+            <h3 class="arrival-title">
+              <a href="{{ product.url }}">
+                {{ product.title }}
+              </a>
+            </h3>
+
+            <div class="arrival-price">
+              {{ product.price | money }}
+            </div>
+
+          </div>
+
+        </div>
+
+        {% endif %}
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.new-arrivals-section{
+  padding:90px 20px;
+  background:#fff;
+}
+
+.new-arrivals-section .page-width{
+  max-width:1400px;
+  margin:0 auto;
+}
+
+.new-arrivals-header{
+  text-align:center;
+  margin-bottom:50px;
+}
+
+.new-arrivals-small-heading{
+  display:block;
+  font-size:14px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:#000;
+  margin-bottom:10px;
+}
+
+.new-arrivals-heading{
+  margin:0;
+  font-family: 'Inter';
+  font-weight: 500;
+  font-size: 36px;
+  line-height: 40px;
+  letter-spacing: 0.37px;
+  text-align: center;
+  color:#0A0A0A;
+}
+
+.new-arrivals-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  gap:0;
+}
+
+.arrival-card{
+  border-right:1px solid #000;
+  background:#fff;
+}
+
+.arrival-card:last-child{
+  border-right:none;
+}
+
+.arrival-image-wrap{
+  display:block;
+  overflow:hidden;
+}
+
+.arrival-image{
+  width:100%;
+  height:auto
+  object-fit:cover;
+  display:block;
+  transition:0.4s ease;
+}
+
+.arrival-card:hover .arrival-image{
+  transform:scale(1.04);
+}
+
+.arrival-content{
+  padding:18px 15px 12px;
+}
+
+.arrival-title{
+  margin:0 0 8px;
+  font-size:16px;
+  font-weight:500;
+  line-height:1.4;
+}
+
+.arrival-title a{
+  text-decoration:none;
+  color:#111;
+}
+
+.arrival-price{
+  font-size:14px;
+  color:#555;
+}
+
+/* Tablet */
+@media screen and (max-width: 991px){
+
+  .new-arrivals-grid{
+    grid-template-columns:repeat(4, 1fr);
+  }
+
+  {% comment %} .arrival-card:nth-child(2){
+    border-right:none;
+  } {% endcomment %}
+
+  .arrival-image{
+    height: auto;
+  }
+
+  .new-arrivals-heading{
+    font-size:36px;
+  }
+}
+
+/* Mobile Slider */
+@media screen and (max-width: 767px){
+
+  .new-arrivals-section{
+    padding:60px 15px;
+  }
+
+  .new-arrivals-header{
+    margin-bottom:35px;
+  }
+
+  .new-arrivals-small-heading{
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .new-arrivals-heading{
+    font-size:30px;
+  }
+
+  .new-arrivals-grid{
+    display:flex;
+    overflow-x:auto;
+    gap:16px;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+  }
+
+  .new-arrivals-grid::-webkit-scrollbar{
+    display:none;
+  }
+
+  .arrival-card{
+    min-width:82%;
+    flex:0 0 82%;
+    border:none;
+    scroll-snap-align:start;
+  }
+
+  .arrival-image{
+    height:auto;
+  }
+
+  .arrival-content{
+    padding:15px 10px 10px;
+  }
+
+  .arrival-title{
+    font-size:15px;
+  }
+
+  .arrival-price{
+    font-size:13px;
+  }
+}
+</style>

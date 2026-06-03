@@ -1,0 +1,78 @@
+<div class="custom-blog-list section--page-width">
+  <div class="collection-heading">
+    <span>{{ section.settings.subheading }}</span>
+    <h4>{{ section.settings.heading }}</h4>
+  </div>
+
+  <div class="collections-list blogs-list">
+    {% for block in section.blocks %}
+
+      {% assign article = block.settings.article %}
+
+      {% if article != blank %}
+        <div class="collections-block blogs-block">
+
+          <a href="{{ article.url }}">
+
+            {% if article.image %}
+              <img 
+                src="{{ article.image | img_url: 'master' }}" 
+                alt="{{ article.title }}"
+              >
+            {% endif %}
+
+            <div class="coll-title  blog-title">
+
+              <h2>{{ article.title }}</h2>
+
+              <span class="blog-date">
+                {{ article.published_at | date: "%d %b %Y" }}
+              </span>
+
+            </div>
+
+          </a>
+
+        </div>
+      {% endif %}
+
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Custom Blog List",
+  "class": "blog-list-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "article",
+      "name": "Blog Post",
+      "settings": [
+        {
+          "type": "article",
+          "id": "article",
+          "label": "Select Blog Post"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Blog List"
+    }
+  ]
+}
+{% endschema %}

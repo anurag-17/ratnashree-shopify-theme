@@ -1,0 +1,68 @@
+{% style %}
+  .dual-image-container {
+    width: 100%;
+    overflow: hidden;
+  }
+  .dual-image-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .mobile-only {
+    display: none;
+  }
+  .desktop-only {
+    display: block;
+  }
+
+  @media screen and (max-width: 749px) {
+    .desktop-only {
+      display: none;
+    }
+    .mobile-only {
+      display: block;
+    }
+  }
+{% endstyle %}
+
+<div class="dual-image-container">
+  {% if section.settings.image_desktop != blank %}
+    <div class="desktop-only">
+      <img src="{{ section.settings.image_desktop | image_url: width: 2000 }}" alt="{{ section.settings.image_desktop.alt }}">
+    </div>
+  {% endif %}
+
+  {% if section.settings.image_mobile != blank %}
+    <div class="mobile-only">
+      <img src="{{ section.settings.image_mobile | image_url: width: 800 }}" alt="{{ section.settings.image_mobile.alt }}">
+    </div>
+  {% else %}
+    {% comment %} Agar mobile image upload nahi ki toh desktop wali hi dikhegi {% endcomment %}
+    <div class="mobile-only">
+       <img src="{{ section.settings.image_desktop | image_url: width: 800 }}" alt="{{ section.settings.image_desktop.alt }}">
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Dual Image Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop Image (Large Screen)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile Image (Small Screen)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dual Image Banner"
+    }
+  ]
+}
+{% endschema %}

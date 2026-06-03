@@ -1,0 +1,292 @@
+{% schema %}
+{
+  "name": "About Content Cards",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small Heading",
+      "default": "ABOUT AURELIA"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Legacy of Excellence"
+    },
+    {
+      "type": "textarea",
+      "id": "description_1",
+      "label": "Description 1",
+      "default": "Founded in 1892, Aurelia has been at the forefront of fine jewelry creation for over a century."
+    },
+    {
+      "type": "textarea",
+      "id": "description_2",
+      "label": "Description 2",
+      "default": "Each generation has built upon the last, preserving traditional techniques while embracing innovation."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info_card",
+      "name": "Info Card",
+      "settings": [
+        {
+          "type": "text",
+          "id": "card_heading",
+          "label": "Card Heading",
+          "default": "Visit Our Atelier"
+        },
+        {
+          "type": "textarea",
+          "id": "card_text",
+          "label": "Card Description",
+          "default": "Experience our collections in person at our flagship locations."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "BOOK APPOINTMENT"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Content Cards"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="about-content-section">
+  <div class="page-width">
+    
+    <div class="about-main-grid">
+
+      <!-- Left Content -->
+      <div class="about-left">
+
+        <span class="about-small-heading">
+          {{ section.settings.small_heading }}
+        </span>
+
+        <h2 class="about-main-heading">
+          {{ section.settings.main_heading }}
+        </h2>
+
+        <div class="about-description">
+          <p>{{ section.settings.description_1 }}</p>
+          <p>{{ section.settings.description_2 }}</p>
+        </div>
+
+      </div>
+
+      <!-- Right Cards -->
+      <div class="about-right">
+
+        {% for block in section.blocks %}
+          <div class="about-card" {{ block.shopify_attributes }}>
+
+            <h3 class="about-card-heading">
+              {{ block.settings.card_heading }}
+            </h3>
+
+            <div class="about-card-text">
+              {{ block.settings.card_text }}
+            </div>
+
+            {% if block.settings.button_text != blank %}
+              <a href="{{ block.settings.button_link }}" class="about-card-btn">
+                {{ block.settings.button_text }} →
+              </a>
+            {% endif %}
+
+          </div>
+        {% endfor %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.about-content-section{
+  padding:90px 20px;
+  background:#f8f8f8;
+  border-top: 1px solid #000000;
+}
+
+.about-content-section .page-width{
+  max-width:1200px;
+  margin:0 auto;
+}
+
+.about-main-grid{
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+  gap:70px;
+  align-items:start;
+}
+
+.about-small-heading{
+  display:block;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#666;
+  margin-bottom:18px;
+  font-weight:500;
+}
+
+.about-main-heading{
+  font-size:46px;
+  line-height:1.2;
+  margin:0 0 30px;
+  color:#111;
+  font-weight:500;
+}
+
+.about-description p{
+  margin:0 0 22px;
+  font-size:15px;
+  line-height:1.9;
+  color:#555;
+  max-width:620px;
+}
+
+.about-right{
+  display:flex;
+  flex-direction:column;
+  gap:25px;
+}
+
+.about-card{
+  border:1px solid #bdbdbd;
+  padding:35px;
+  background:transparent;
+}
+
+.about-card-heading{
+  font-size:24px;
+  margin:0 0 18px;
+  color:#111;
+  font-weight:500;
+}
+
+.about-card-text{
+  font-size:15px;
+  line-height:1.8;
+  color:#666;
+  margin-bottom:22px;
+}
+
+.about-card-btn{
+  text-decoration:none;
+  color:#111;
+  font-size:12px;
+  letter-spacing:1px;
+  font-weight:600;
+  text-transform:uppercase;
+  display:inline-block;
+}
+
+.about-card-btn:hover{
+  opacity:0.7;
+}
+
+/* Tablet */
+@media screen and (max-width: 991px){
+
+  .about-main-grid{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .about-main-heading{
+    font-size:38px;
+  }
+
+  .about-description p{
+    max-width:100%;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px){
+
+  h4 {
+    font-size: 30px !important;
+    line-height: 35px !important;
+}
+
+  .about-content-section{
+    padding:50px 15px;
+    margin-top: 10px;
+  }
+
+  .about-small-heading{
+    font-size:10px;
+    letter-spacing:2px;
+    margin-bottom:12px;
+  }
+  .unique-class-UNTeTE .image-block.image-block--AMXlDVkU0T2UrY3h3e__image_YRcRNU.image-block--height-fit.spacing-style.size-style {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+h4.review-author {
+    font-size: 16px !important;
+    line-height: 26px !important;
+}
+
+.collections-block .coll-title h2 {
+    font-size: 20px;
+    line-height: 40px;
+}
+
+  .about-main-heading{
+    font-size:30px;
+    margin-bottom:22px;
+  } 
+  .collections-block.product {
+    width: 100% !important;
+}
+
+  .collection-heading h4 {
+    font-size: 30px !important;
+    line-height: 35px !important;
+}
+
+  .about-description p{
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:18px;
+  }
+
+  .about-card{
+    padding:24px;
+  }
+
+  .about-card-heading{
+    font-size:22px;
+    margin-bottom:14px;
+  }
+
+  .about-card-text{
+    font-size:14px;
+    margin-bottom:18px;
+  }
+
+  .about-card-btn{
+    font-size:11px;
+  }
+}
+</style>

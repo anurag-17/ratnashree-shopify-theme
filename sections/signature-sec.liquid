@@ -1,0 +1,299 @@
+{% schema %}
+{
+  "name": "Masterpiece Showcase",
+  "settings": [
+    {
+      "type": "text",
+      "id": "small_heading",
+      "label": "Small Heading",
+      "default": "SIGNATURE"
+    },
+    {
+      "type": "text",
+      "id": "main_heading",
+      "label": "Main Heading",
+      "default": "Masterpieces"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main Image"
+    },
+    {
+      "type": "text",
+      "id": "product_title",
+      "label": "Product Title",
+      "default": "The Diamond Soleil"
+    },
+    {
+      "type": "textarea",
+      "id": "product_description",
+      "label": "Product Description",
+      "default": "A magnificent creation featuring a 3.5 carat center diamond, surrounded by celestial arrangement of smaller stones."
+    },
+    {
+      "type": "text",
+      "id": "starting_text",
+      "label": "Starting Text",
+      "default": "Starting at"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$45,000"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "VIEW DETAILS"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Masterpiece Showcase"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="masterpiece-section">
+  <div class="page-width">
+
+    <div class="masterpiece-heading-wrap">
+      <span class="masterpiece-small-heading">
+        {{ section.settings.small_heading }}
+      </span>
+
+      <h2 class="masterpiece-heading">
+        {{ section.settings.main_heading }}
+      </h2>
+    </div>
+
+    <div class="masterpiece-grid">
+
+      <!-- Left Content -->
+      <div class="masterpiece-content">
+
+        <h3 class="masterpiece-title">
+          {{ section.settings.product_title }}
+        </h3>
+
+        <div class="masterpiece-description">
+          {{ section.settings.product_description }}
+        </div>
+
+        <div class="masterpiece-starting">
+          {{ section.settings.starting_text }}
+        </div>
+
+        <div class="masterpiece-price">
+          {{ section.settings.price }}
+        </div>
+
+        {% if section.settings.button_text != blank %}
+          <a href="{{ section.settings.button_link }}" class="masterpiece-btn">
+            {{ section.settings.button_text }}
+          </a>
+        {% endif %}
+
+      </div>
+
+      <!-- Right Image -->
+      <div class="masterpiece-image-wrap">
+
+        {% if section.settings.main_image != blank %}
+          <img 
+            src="{{ section.settings.main_image | image_url: width: 1200 }}"
+            alt="{{ section.settings.product_title }}"
+            class="masterpiece-image"
+          >
+        {% endif %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+.masterpiece-section{
+  padding:90px 20px;
+  background:#f7f7f7;
+}
+
+.masterpiece-section .page-width{
+  max-width:1250px;
+  margin:0 auto;
+}
+
+.masterpiece-heading-wrap{
+  text-align:center;
+  margin-bottom:70px;
+}
+
+.masterpiece-small-heading{
+  display:block;
+  font-size:11px;
+  letter-spacing:3px;
+  color:#666;
+  margin-bottom:12px;
+  text-transform:uppercase;
+}
+
+.masterpiece-heading{
+  margin:0;
+  font-size:46px;
+  line-height:1.2;
+  font-weight:500;
+  color:#111;
+}
+
+.masterpiece-grid{
+  display:grid;
+  grid-template-columns:0.9fr 1.2fr;
+  gap:80px;
+  align-items:center;
+}
+
+.masterpiece-content{
+  max-width:420px;
+}
+
+.masterpiece-title{
+  font-size:42px;
+  line-height:1.2;
+  margin:0 0 22px;
+  color:#111;
+  font-weight:500;
+}
+
+.masterpiece-description{
+  font-size:15px;
+  line-height:1.9;
+  color:#555;
+  margin-bottom:22px;
+}
+
+.masterpiece-starting{
+  font-size:14px;
+  color:#777;
+  margin-bottom:8px;
+}
+
+.masterpiece-price{
+  font-size:34px;
+  line-height:1.2;
+  color:#111;
+  margin-bottom:35px;
+  font-weight:500;
+}
+
+.masterpiece-btn{
+  display:inline-block;
+  padding:14px 28px;
+  background:#111;
+  color:#fff;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:0.3s ease;
+}
+
+.masterpiece-btn:hover{
+  opacity:0.8;
+}
+
+.masterpiece-image-wrap{
+  width:100%;
+}
+
+.masterpiece-image{
+  width:100%;
+  display:block;
+  object-fit:cover;
+}
+
+/* Tablet */
+@media screen and (max-width: 991px){
+
+  .masterpiece-grid{
+    grid-template-columns:1fr;
+    gap:50px;
+  }
+
+  .masterpiece-content{
+    max-width:100%;
+    text-align:center;
+    margin:0 auto;
+  }
+
+  .masterpiece-image-wrap{
+    order:-1;
+  }
+
+  .masterpiece-heading{
+    font-size:38px;
+  }
+
+  .masterpiece-title{
+    font-size:34px;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 767px){
+
+  .masterpiece-section{
+    padding:60px 15px;
+  }
+
+  .masterpiece-heading-wrap{
+    margin-bottom:40px;
+  }
+
+  .masterpiece-small-heading{
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .masterpiece-heading{
+    font-size:30px;
+  }
+
+  .masterpiece-grid{
+    gap:35px;
+  }
+
+  .masterpiece-title{
+    font-size:28px;
+    margin-bottom:18px;
+  }
+
+  .masterpiece-description{
+    font-size:14px;
+    line-height:1.8;
+    margin-bottom:18px;
+  }
+
+  .masterpiece-price{
+    font-size:28px;
+    margin-bottom:28px;
+  }
+
+  .masterpiece-btn{
+    width:100%;
+    text-align:center;
+    padding:14px 20px;
+    font-size:11px;
+  }
+}
+</style>

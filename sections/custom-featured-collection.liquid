@@ -1,0 +1,79 @@
+<div class="custom-collection-list section--page-width">
+  <div class="collection-heading">
+    <span>{{ section.settings.subheading }}</span>
+    <h4>{{ section.settings.heading }}</h4>
+  </div>
+
+  <div class="collections-list">
+    {% for block in section.blocks %}
+
+      {% assign product = block.settings.product %}
+
+      {% if product != blank %}
+      <div class="collections-block">
+
+        <a href="{{ product.url }}">
+
+          {% if product.featured_image %}
+            <img 
+              src="{{ product.featured_image | img_url: 'master' }}" 
+              alt="{{ product.title }}"
+            >
+          {% endif %}
+
+          <div class="coll-title">
+            <h2>{{ product.title }}</h2>
+
+            <span class="prodcut-price">
+              {% render 'price', product: product %}
+            </span>
+
+          </div>
+
+        </a>
+
+      </div>
+      {% endif %}
+
+    {% endfor %}
+  </div>
+</div>
+
+
+{% schema %}
+{
+ "name": "custom Featured list",
+ "class": "Product-list",
+ "settings": [
+        {
+    "type": "text",
+    "id": "subheading",
+    "label": "Sub heading"
+    },
+    {
+    "type": "text",
+    "id": "heading",
+    "label": "heading"
+    }
+
+],
+"blocks": [
+    {
+      "type": "Product",
+      "name": "Product",
+      "settings":[
+          {
+            "type": "product",
+            "id": "product",
+            "label": "Add Product"
+          }
+      ]
+    }
+],
+"presets": [
+    {
+     "name": "custom Featured list"
+    }
+]
+}
+{% endschema %}

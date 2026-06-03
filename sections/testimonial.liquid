@@ -1,0 +1,145 @@
+<section class="testimonials-section" id="testimonials-{{ section.id }}">
+  <div class="testimonials-wrapper">
+
+    {%- if section.settings.label != blank -%}
+      <p class="testimonials-label">{{ section.settings.label }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.title != blank -%}
+      <h2 class="testimonials-title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'testimonial' -%}
+          <div class="testimonial-card" {{ block.shopify_attributes }}>
+            {%- if block.settings.quote != blank -%}
+              <p class="testimonial-quote">"{{ block.settings.quote }}"</p>
+            {%- endif -%}
+            <div class="testimonial-divider"></div>
+            {%- if block.settings.author_name != blank -%}
+              <p class="testimonial-author">{{ block.settings.author_name }}</p>
+            {%- endif -%}
+            {%- if block.settings.author_location != blank -%}
+              <p class="testimonial-location">{{ block.settings.author_location }}</p>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  #testimonials-{{ section.id }} {
+    background-color: {{ section.settings.background_color }};
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "tag": "section",
+  "class": "testimonials-section-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Section Label",
+      "default": "Testimonials"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "What Our Clients Say"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding Top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding Bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The craftsmanship is extraordinary. My engagement ring is a true masterpiece that I will treasure forever."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name",
+          "default": "Sarah Mitchell"
+        },
+        {
+          "type": "text",
+          "id": "author_location",
+          "label": "Author Location",
+          "default": "New York, NY"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The craftsmanship is extraordinary. My engagement ring is a true masterpiece that I will treasure forever.",
+            "author_name": "Sarah Mitchell",
+            "author_location": "New York, NY"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Exceptional quality and service. The attention to detail in every piece is remarkable. Truly heirloom-quality jewelry.",
+            "author_name": "James Chen",
+            "author_location": "San Francisco, CA"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "A beautiful experience from start to finish. The team helped me create a custom piece that exceeded all expectations.",
+            "author_name": "Emma Rodriguez",
+            "author_location": "Miami, FL"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
